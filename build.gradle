@@ -6,7 +6,7 @@ plugins {
     id 'java'
     id 'java-library'
     id 'maven-publish'
-    id 'com.github.ben-manes.versions' version '0.52.0'
+    id 'com.github.ben-manes.versions' version '0.67.0'
 }
 
 group = 'no.fintlabs'
@@ -45,7 +45,7 @@ dependencies {
     implementation 'io.netty:netty-resolver-dns-native-macos:4.1.89.Final:osx-aarch_64'
     implementation 'no.fintlabs:fint-resource-server-security:1.1.0'
     implementation 'com.squareup.okhttp3:mockwebserver:4.12.0'
-    implementation platform('io.micrometer:micrometer-tracing-bom:1.5.2')
+    implementation platform('io.micrometer:micrometer-tracing-bom:1.8.0')
     implementation 'io.micrometer:micrometer-tracing'
     implementation 'io.micrometer:micrometer-tracing-bridge-brave'
     compileOnly 'org.projectlombok:lombok'
