@@ -19,7 +19,7 @@ jobs:
       - name: Set version
         run: echo "RELEASE_VERSION=$(echo ${GITHUB_REF#refs/*/} | sed "s/^v//")" >> $GITHUB_ENV
       - name: Set up JDK 25
-        uses: actions/setup-java@v4.9.1
+        uses: actions/setup-java@v6.3.0
         with:
           distribution: ${{ env.JAVA-DISTRIBUTION }}
           java-version: ${{ env.JAVA-VERSION }}
