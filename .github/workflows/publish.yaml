@@ -7,7 +7,7 @@ on:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
-  JAVA-VERSION: "21"
+  JAVA-VERSION: "25"
   JAVA-DISTRIBUTION: "zulu"
 
 jobs:
@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v4.4.0
       - name: Set version
         run: echo "RELEASE_VERSION=$(echo ${GITHUB_REF#refs/*/} | sed "s/^v//")" >> $GITHUB_ENV
-      - name: Set up JDK 21
+      - name: Set up JDK 25
         uses: actions/setup-java@v4.9.1
         with:
           distribution: ${{ env.JAVA-DISTRIBUTION }}
