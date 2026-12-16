@@ -9,7 +9,7 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @AutoConfiguration
 @ConditionalOnProperty(name = "fint.kontroll.slack.enabled", havingValue = "true")
@@ -22,7 +22,7 @@ public class SlackErrorNotificationAutoConfiguration {
         SimpleClientHttpRequestFactory requestFactory = new SimpleClientHttpRequestFactory();
         requestFactory.setConnectTimeout(2000);
         requestFactory.setReadTimeout(3000);
-        return new SlackMessenger(new RestTemplate(requestFactory));
+        return new SlackMessenger(RestClient.builder().requestFactory(requestFactory).build());
     }
 
     @Bean(destroyMethod = "close")

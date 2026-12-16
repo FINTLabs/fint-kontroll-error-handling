@@ -1,15 +1,13 @@
 package no.fintlabs;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.SerializationFeature;
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.web.util.ContentCachingRequestWrapper;
 import org.springframework.web.util.WebUtils;
-
-import java.io.IOException;
 
 @RequiredArgsConstructor
 public class RequestBodyLogging {
@@ -50,11 +48,11 @@ public class RequestBodyLogging {
         }
         try {
             JsonNode json = objectMapper.readTree(body);
-            if (json == null || !json.isContainerNode()) {
+            if (json == null || (!json.isObject() && !json.isArray())) {
                 return "[omitted: JSON body is not an object or array]";
             }
             return objectMapper.writer().without(SerializationFeature.INDENT_OUTPUT).writeValueAsString(json);
-        } catch (IOException | RuntimeException ex) {
+        } catch (RuntimeException ex) {
             return "[omitted: body could not be parsed]";
         }
     }

@@ -1,6 +1,6 @@
 package no.fintlabs;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import io.micrometer.tracing.Tracer;
 import no.fintlabs.controller.GlobalExceptionHandler;
 import org.springframework.beans.factory.ObjectProvider;
