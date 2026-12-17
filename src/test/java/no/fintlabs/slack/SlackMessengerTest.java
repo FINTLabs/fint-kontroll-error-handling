@@ -5,7 +5,7 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.test.web.client.MockRestServiceServer;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
@@ -19,9 +19,9 @@ class SlackMessengerTest {
 
     @Test
     void shouldPostErrorMessagesUsingSlackWebApiAndBotToken() {
-        RestTemplate restTemplate = new RestTemplate();
-        MockRestServiceServer server = MockRestServiceServer.bindTo(restTemplate).build();
-        SlackMessenger messenger = new SlackMessenger(restTemplate);
+        RestClient.Builder restClientBuilder = RestClient.builder();
+        MockRestServiceServer server = MockRestServiceServer.bindTo(restClientBuilder).build();
+        SlackMessenger messenger = new SlackMessenger(restClientBuilder.build());
         ReflectionTestUtils.setField(messenger, "slackEnabled", true);
         ReflectionTestUtils.setField(messenger, "slackApiUrl", "https://slack.com/api/chat.postMessage");
         ReflectionTestUtils.setField(messenger, "botToken", "xoxb-test-token");

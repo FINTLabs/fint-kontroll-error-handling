@@ -3,12 +3,8 @@ package no.fintlabs.slack;
 import jakarta.annotation.PostConstruct;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.client.RestTemplate;
+import org.springframework.web.client.RestClient;
 
 @Slf4j
 public class SlackMessenger {
@@ -31,10 +27,10 @@ public class SlackMessenger {
     @Value("${fint.kontroll.slack.channel-id:}")
     private String errorChannelId;
 
-    private final RestTemplate restTemplate;
+    private final RestClient restClient;
 
-    public SlackMessenger(RestTemplate restTemplate) {
-        this.restTemplate = restTemplate;
+    public SlackMessenger(RestClient restClient) {
+        this.restClient = restClient;
     }
 
     @PostConstruct
@@ -63,17 +59,17 @@ public class SlackMessenger {
             }
 
             try {
-                HttpHeaders headers = new HttpHeaders();
-                headers.setBearerAuth(botToken);
-                headers.setContentType(MediaType.APPLICATION_JSON);
-
-                ResponseEntity<SlackApiResponse> response = restTemplate.exchange(
-                        slackApiUrl,
-                        HttpMethod.POST,
-                        new HttpEntity<>(slackMessage, headers),
-                        SlackApiResponse.class);
-
-                SlackApiResponse responseBody = response.getBody();
+                SlackApiResponse responseBody = restClient.post()
+                        .uri(slackApiUrl)
+                        .headers(headers -> headers.setBearerAuth(botToken))
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(slackMessage)
+                        .exchange((_, response) -> {
+                            if (response.getStatusCode().isError()) {
+                                throw response.createException();
+                            }
+                            return response.bodyTo(SlackApiResponse.class);
+                        });
                 if (responseBody != null && responseBody.ok()) {
                     return true;
                 }

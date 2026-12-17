@@ -37,6 +37,9 @@ public class ProblemDetailFactory {
         ProblemDetail pd;
         if (ex instanceof ErrorResponse errorResponse) {
             pd = errorResponse.getBody();
+            if (pd.getType() == null) {
+                pd.setType(URI.create("about:blank"));
+            }
         } else {
             HttpStatus status = resolveStatus(ex);
             pd = ProblemDetail.forStatusAndDetail(status, ex.getMessage());
